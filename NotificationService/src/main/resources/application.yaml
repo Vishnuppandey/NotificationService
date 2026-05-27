@@ -1,23 +1,41 @@
 spring:
+
   application:
     name: notification-service
 
   data:
+
     redis:
-      host: localhost
-      port: 6379
+      host: ${SPRING_DATA_REDIS_HOST:localhost}
+      port: ${SPRING_DATA_REDIS_PORT:6379}
 
   kafka:
-    bootstrap-servers: localhost:9092
-    
+
+    bootstrap-servers:
+      ${SPRING_KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+
     producer:
-      key-serializer: org.apache.kafka.common.serialization.StringSerializer
-      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+
+      key-serializer:
+        org.apache.kafka.common.serialization.StringSerializer
+
+      value-serializer:
+        org.springframework.kafka.support.serializer.JsonSerializer
 
     consumer:
-      group-id: notification-group
-      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
-      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+
+      bootstrap-servers:
+        ${SPRING_KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+
+      group-id:
+        notification-group
+
+      key-deserializer:
+        org.apache.kafka.common.serialization.StringDeserializer
+
+      value-deserializer:
+        org.springframework.kafka.support.serializer.JsonDeserializer
+
       properties:
         spring:
           json:
@@ -25,10 +43,15 @@ spring:
               packages: "*"
 
   mail:
+
     host: sandbox.smtp.mailtrap.io
+
     port: 2525
+
     username: ${MAILTRAP_USERNAME}
+
     password: ${MAILTRAP_PASSWORD}
+
     properties:
       mail:
         smtp:
@@ -37,30 +60,49 @@ spring:
             enable: true
 
   datasource:
-    url: jdbc:postgresql://localhost:5432/notification_db
+
+    url:
+      ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/notification_db}
+
     username: postgres
+
     password: ${DB_PASSWORD}
+
     hikari:
+
       maximum-pool-size: 10
+
       minimum-idle: 2
+
       idle-timeout: 30000
+
       connection-timeout: 20000
 
   jpa:
+
     hibernate:
-      ddl-auto: none
+      ddl-auto: update
+
     show-sql: true
+
     open-in-view: false
 
 management:
+
   endpoints:
+
     web:
+
       exposure:
+
         include: health
 
 server:
+
   port: 8084
 
 logging:
+
   level:
+
     org.springframework.mail: DEBUG
